@@ -47,6 +47,11 @@ public class TransactionServiceImpl implements TransactionService{
     public List<Attendance> getAttendances(int page, int size) {
         return attendanceDAO.getAttendances(page, size);
     }
+    
+    @Override
+    public List<Attendance> getTodayAttendances() {
+        return attendanceDAO.getTodayAttendances();
+    }
 
     @Override
     public int countAttendances() {

@@ -15,6 +15,7 @@ public interface TransactionService {
     public List<Attendance> getAllAttendances();
     public List<Attendance> getAttendanceByEmployee(String employeeName);
     public List<Attendance> getAttendances(int page, int size);
+    public List<Attendance> getTodayAttendances();
     public int countAttendances();
     public Attendance getByIdAttendance(int id);
     public void saveOrUpdateAttendance(Attendance attendance);

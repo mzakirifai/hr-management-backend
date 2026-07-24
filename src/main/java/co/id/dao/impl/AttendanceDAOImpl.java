@@ -89,6 +89,29 @@ public class AttendanceDAOImpl extends DatabaseConfiguration implements Attendan
     }
 
     @Override
+    public List<Attendance> getTodayAttendances() {
+        List<Attendance> attendances = new ArrayList<>();
+        String sql = "SELECT a.*, e.employee_name " +
+            "FROM trx_attendance a " +
+            "JOIN mst_employee e ON a.employee_id = e.employee_id " +
+            "WHERE a.date = ? " +
+            "ORDER BY a.attendance_id DESC";
+
+        try(Connection connection = getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement(sql)){
+            preparedStatement.setString(1, LocalDate.now().toString());
+            try(ResultSet resultSet = preparedStatement.executeQuery()){
+                while(resultSet.next()){
+                    attendances.add(mapResultSetToAttendance(resultSet));
+                }
+            }
+        }catch(Exception exception){
+            exception.printStackTrace();
+        }
+        return attendances;
+    }
+
+    @Override
     public int countAttendances() {
         String sql = "SELECT COUNT(*) AS total FROM trx_attendance";
 
