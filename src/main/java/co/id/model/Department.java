@@ -2,10 +2,6 @@ package co.id.model;
 
 import java.time.LocalDate;
 
-/**
- *
- * @author dzikr
- */
 public class Department {
     private int id;
     private String name;

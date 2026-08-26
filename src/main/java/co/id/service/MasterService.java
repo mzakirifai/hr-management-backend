@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package co.id.service;
 
 import co.id.model.Contract;
@@ -10,10 +6,6 @@ import co.id.model.Employee;
 import co.id.model.Position;
 import java.util.List;
 
-/**
- *
- * @author dzikr
- */
 public interface MasterService {
     // Contract
     public List<Contract> getAllContracts();
